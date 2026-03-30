@@ -1,0 +1,26 @@
+<nav 
+  class="sidebar" 
+  [class.expanded]="isExpanded()"
+  (mouseenter)="onMouseEnter()" 
+  (mouseleave)="onMouseLeave()"
+>
+  <div class="sidebar-content">
+    <ul class="nav-items">
+      <!-- Beneficiary Link -->
+      <li class="nav-item">
+        <a 
+          routerLink="/beneficiary" 
+          routerLinkActive="active"
+          class="nav-link"
+          title="Beneficiários"
+        >
+          <!-- Bootstrap Icon -->
+          <i class="bi bi-person nav-icon"></i>
+          
+          <!-- Text Label -->
+          <span class="nav-text">Beneficiários</span>
+        </a>
+      </li>
+    </ul>
+  </div>
+</nav>

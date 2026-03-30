@@ -1,0 +1,43 @@
+:host {
+  display: block;
+  height: 100%;
+  width: 100%;
+}
+
+.d-flex {
+  &.flex-column {
+    height: 100%;
+  }
+}
+
+main {
+  &.flex-grow-1 {
+    flex-grow: 1;
+  }
+}
+
+img {
+  max-width: 100%;
+  height: auto;
+}
+
+.btn-danger {
+  background-color: #dc3545;
+  border-color: #dc3545;
+  transition: all 0.3s ease;
+
+  &:hover {
+    background-color: #bb2d3b;
+    border-color: #bb2d3b;
+    transform: translateY(-2px);
+  }
+}
+
+h1 {
+  color: #dc3545;
+}
+
+.lead {
+  font-size: 1.1rem;
+  line-height: 1.6;
+}

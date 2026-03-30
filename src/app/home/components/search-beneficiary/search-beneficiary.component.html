@@ -1,0 +1,92 @@
+<div class="search-beneficiary-container">
+  <!-- Title -->
+  <h1 class="search-title">Consulta Beneficiário</h1>
+
+  <!-- Search Form -->
+  <div class="search-card">
+    <form [formGroup]="searchForm" (ngSubmit)="searchBeneficiary()" class="search-form">
+      <div class="form-row">
+        <!-- Document Type -->
+        <div class="form-group">
+          <label for="documentType" class="form-label">Tipo de Documento</label>
+          <select 
+            id="documentType"
+            class="form-select"
+            formControlName="documentType"
+          >
+            <option *ngFor="let type of documentTypes" [value]="type">
+              {{ type }}
+            </option>
+          </select>
+        </div>
+
+        <!-- Document -->
+        <div class="form-group">
+          <label for="document" class="form-label">Documento <span class="text-danger">*</span></label>
+          <input 
+            type="text"
+            id="document"
+            class="form-control"
+            formControlName="document"
+            placeholder="Digite o número do documento"
+            [class.is-invalid]="searchForm.get('document')?.invalid && searchForm.get('document')?.touched"
+          />
+        </div>
+      </div>
+
+      <!-- Buttons -->
+      <div class="form-actions">
+        <button 
+          type="submit" 
+          class="btn btn-danger btn-lg"
+          [disabled]="searchForm.invalid || isLoading()"
+        >
+          <i class="bi bi-search me-2"></i>
+          {{ isLoading() ? 'Buscando...' : 'Pesquisar' }}
+        </button>
+        <button 
+          type="button" 
+          class="btn btn-outline-secondary btn-lg"
+          (click)="clearSearch()"
+        >
+          <i class="bi bi-x-circle me-2"></i>
+          Limpar
+        </button>
+      </div>
+    </form>
+  </div>
+
+  <!-- Search Results -->
+  @if (searchResults().length > 0) {
+    <div class="results-section">
+      <h3 class="results-title">Resultados da Busca</h3>
+      <div class="results-table">
+        <table class="table table-hover">
+          <thead>
+            <tr>
+              <th>Nome</th>
+              <th>Documento</th>
+              <th>Data de Cadastro</th>
+              <th>Ações</th>
+            </tr>
+          </thead>
+          <tbody>
+            @for (result of searchResults(); track result.id) {
+              <tr>
+                <td>{{ result.nome }}</td>
+                <td>{{ result.documento }}</td>
+                <td>{{ result.dataCadastro | date: 'dd/MM/yyyy' }}</td>
+                <td>
+                  <a [routerLink]="['/beneficiary', result.id]" class="btn btn-sm btn-outline-primary">
+                    <i class="bi bi-pencil me-1"></i>
+                    Editar
+                  </a>
+                </td>
+              </tr>
+            }
+          </tbody>
+        </table>
+      </div>
+    </div>
+  }
+</div>

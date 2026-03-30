@@ -1,0 +1,12 @@
+footer {
+  margin-top: auto;
+  
+  a:hover {
+    color: #dc3545 !important;
+    transition: color 0.3s ease;
+  }
+
+  small {
+    font-size: 0.85rem;
+  }
+}

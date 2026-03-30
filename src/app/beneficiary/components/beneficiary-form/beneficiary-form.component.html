@@ -1,0 +1,1079 @@
+<div class="beneficiary-wrapper">
+  <!-- Main Content with Scroll -->
+  <main class="beneficiary-main">
+    <div class="form-container py-4">
+      <!-- Botão Voltar -->
+      <div class="mb-4">
+        <a routerLink="/" class="btn btn-outline-danger btn-sm fw-semibold">
+          <i class="bi bi-arrow-left me-2"></i>Voltar
+        </a>
+      </div>
+      <div class="row">
+        <div class="col-12">
+          <div class="card border-0 shadow-sm" style="border-radius: 0;">
+            <!-- Card Header -->
+            <div class="card-header bg-danger text-white py-3">
+              <h4 class="m-0 d-flex align-items-center" style="font-weight: 600; font-size: 1.3rem;">
+                <i class="bi bi-person-check me-3" style="font-size: 1.4rem;"></i>Cadastro de Beneficiário
+              </h4>
+            </div>
+
+            <!-- Card Body -->
+            <div class="card-body p-4">
+              <form [formGroup]="beneficiaryForm">
+                <!-- SEÇÃO 1: DADOS PESSOAIS DO BENEFICIÁRIO -->
+                <div class="mb-5">
+                  <h5 class="text-danger fw-bold mb-4">
+                    <i class="bi bi-info-circle me-2"></i>Dados Pessoais
+                  </h5>
+
+                  <div class="row g-3">
+                    <!-- Nome -->
+                    <div class="col-md-6">
+                      <label for="nomeBeneficiario" class="form-label fw-semibold">
+                        Nome do Beneficiário <span class="text-danger">*</span>
+                      </label>
+                      <input
+                        type="text"
+                        class="form-control"
+                        id="nomeBeneficiario"
+                        formControlName="nomeBeneficiario"
+                        placeholder="Digite o nome completo"
+                        [class.is-invalid]="beneficiaryForm.get('nomeBeneficiario')?.invalid && beneficiaryForm.get('nomeBeneficiario')?.touched"
+                      />
+                      @if (beneficiaryForm.get('nomeBeneficiario')?.invalid && beneficiaryForm.get('nomeBeneficiario')?.touched) {
+                        <div class="invalid-feedback d-block">
+                          O nome deve ter pelo menos 3 caracteres
+                        </div>
+                      }
+                    </div>
+
+                    <!-- Data de Nascimento -->
+                    <div class="col-md-6">
+                      <label for="dataNascimento" class="form-label fw-semibold">
+                        Data de Nascimento <span class="text-danger">*</span>
+                      </label>
+                      <input
+                        type="date"
+                        class="form-control"
+                        id="dataNascimento"
+                        formControlName="dataNascimento"
+                        [class.is-invalid]="beneficiaryForm.get('dataNascimento')?.invalid && beneficiaryForm.get('dataNascimento')?.touched"
+                      />
+                      @if (beneficiaryForm.get('dataNascimento')?.invalid && beneficiaryForm.get('dataNascimento')?.touched) {
+                        <div class="invalid-feedback d-block">
+                          Campo obrigatório
+                        </div>
+                      }
+                    </div>
+
+                    <!-- Tipo de Documento -->
+                    <div class="col-md-4">
+                      <label for="tipoDocumento" class="form-label fw-semibold">
+                        Tipo de Documento <span class="text-danger">*</span>
+                      </label>
+                      <select
+                        class="form-select"
+                        id="tipoDocumento"
+                        formControlName="tipoDocumento"
+                      >
+                        @for (type of documentTypes; track type) {
+                          <option [value]="type">{{ type }}</option>
+                        }
+                      </select>
+                    </div>
+
+                    <!-- Número do Documento -->
+                    <div class="col-md-8">
+                      <label for="numeroDocumento" class="form-label fw-semibold">
+                        Número do {{ beneficiaryForm.get('tipoDocumento')?.value }} <span class="text-danger">*</span>
+                      </label>
+                      <input
+                        type="text"
+                        class="form-control"
+                        id="numeroDocumento"
+                        formControlName="numeroDocumento"
+                        placeholder="Digite o número do documento"
+                        [class.is-invalid]="beneficiaryForm.get('numeroDocumento')?.invalid && beneficiaryForm.get('numeroDocumento')?.touched"
+                      />
+                      @if (beneficiaryForm.get('numeroDocumento')?.invalid && beneficiaryForm.get('numeroDocumento')?.touched) {
+                        <div class="invalid-feedback d-block">
+                          O documento deve ter pelo menos 8 caracteres
+                        </div>
+                      }
+                    </div>
+
+                    <!-- Celular -->
+                    <div class="col-md-6">
+                      <label for="celular" class="form-label fw-semibold">
+                        Celular <span class="text-danger">*</span>
+                      </label>
+                      <input
+                        type="tel"
+                        class="form-control"
+                        id="celular"
+                        formControlName="celular"
+                        placeholder="(11) 99999-9999"
+                        (change)="formatarCelular($event)"
+                        [class.is-invalid]="beneficiaryForm.get('celular')?.invalid && beneficiaryForm.get('celular')?.touched"
+                      />
+                      @if (beneficiaryForm.get('celular')?.invalid && beneficiaryForm.get('celular')?.touched) {
+                        <div class="invalid-feedback d-block">
+                          Celular inválido. Use o formato (XX) XXXXX-XXXX
+                        </div>
+                      }
+                    </div>
+
+                    <!-- PCD -->
+                    <div class="col-md-6">
+                      <label for="pcd" class="form-label fw-semibold">
+                        Pessoa com Deficiência (PCD) <span class="text-danger">*</span>
+                      </label>
+                      <select
+                        class="form-select"
+                        id="pcd"
+                        formControlName="pcd"
+                      >
+                        @for (option of pcdOptions; track option) {
+                          <option [value]="option">{{ option }}</option>
+                        }
+                      </select>
+                    </div>
+                  </div>
+                </div>
+
+                <!-- SEÇÃO 2: ENDEREÇO -->
+                <hr class="my-5">
+                <div class="mb-5">
+                  <h5 class="text-danger fw-bold mb-4">
+                    <i class="bi bi-geo-alt me-2"></i>Endereço
+                  </h5>
+
+                  <div class="row g-3">
+                    <!-- CEP -->
+                    <div class="col-md-4">
+                      <label for="cep" class="form-label fw-semibold">
+                        CEP <span class="text-danger">*</span>
+                      </label>
+                      <div class="input-group">
+                        <input
+                          type="text"
+                          class="form-control"
+                          id="cep"
+                          formControlName="cep"
+                          placeholder="12345-678"
+                          (change)="formatarCep($event)"
+                          [class.is-invalid]="beneficiaryForm.get('cep')?.invalid && beneficiaryForm.get('cep')?.touched"
+                        />
+                        @if (cepLoading) {
+                          <span class="input-group-text bg-light">
+                            <span class="spinner-border spinner-border-sm" role="status" aria-hidden="true"></span>
+                          </span>
+                        }
+                      </div>
+                      @if (beneficiaryForm.get('cep')?.invalid && beneficiaryForm.get('cep')?.touched) {
+                        <div class="invalid-feedback d-block">
+                          CEP inválido. Use o formato 12345-678
+                        </div>
+                      }
+                    </div>
+
+                    <!-- Rua -->
+                    <div class="col-md-8">
+                      <label for="rua" class="form-label fw-semibold">
+                        Rua <span class="text-danger">*</span>
+                      </label>
+                      <input
+                        type="text"
+                        class="form-control bg-light"
+                        id="rua"
+                        formControlName="rua"
+                        placeholder="Digite o endereço"
+                        readonly
+                        [disabled]="true"
+                        style="pointer-events: none; cursor: default;"
+                        [class.is-invalid]="beneficiaryForm.get('rua')?.invalid && beneficiaryForm.get('rua')?.touched"
+                      />
+                      @if (beneficiaryForm.get('rua')?.invalid && beneficiaryForm.get('rua')?.touched) {
+                        <div class="invalid-feedback d-block">
+                          Campo obrigatório
+                        </div>
+                      }
+                    </div>
+
+                    <!-- Bairro -->
+                    <div class="col-md-6">
+                      <label for="bairro" class="form-label fw-semibold">
+                        Bairro <span class="text-danger">*</span>
+                      </label>
+                      <input
+                        type="text"
+                        class="form-control bg-light"
+                        id="bairro"
+                        formControlName="bairro"
+                        placeholder="Digite o bairro"
+                        readonly
+                        [disabled]="true"
+                        style="pointer-events: none; cursor: default;"
+                        [class.is-invalid]="beneficiaryForm.get('bairro')?.invalid && beneficiaryForm.get('bairro')?.touched"
+                      />
+                      @if (beneficiaryForm.get('bairro')?.invalid && beneficiaryForm.get('bairro')?.touched) {
+                        <div class="invalid-feedback d-block">
+                          Campo obrigatório
+                        </div>
+                      }
+                    </div>
+
+                    <!-- Cidade -->
+                    <div class="col-md-6">
+                      <label for="cidade" class="form-label fw-semibold">
+                        Cidade <span class="text-danger">*</span>
+                      </label>
+                      <input
+                        type="text"
+                        class="form-control bg-light"
+                        id="cidade"
+                        formControlName="cidade"
+                        placeholder="Digite a cidade"
+                        readonly
+                        [disabled]="true"
+                        style="pointer-events: none; cursor: default;"
+                        [class.is-invalid]="beneficiaryForm.get('cidade')?.invalid && beneficiaryForm.get('cidade')?.touched"
+                      />
+                      @if (beneficiaryForm.get('cidade')?.invalid && beneficiaryForm.get('cidade')?.touched) {
+                        <div class="invalid-feedback d-block">
+                          Campo obrigatório
+                        </div>
+                      }
+                    </div>
+                  </div>
+                </div>
+
+                <!-- SEÇÃO 3: DEPENDENTES -->
+                <hr class="my-5">
+                <div class="mb-5">
+                  <div class="d-flex justify-content-between align-items-center mb-4">
+                    <h5 class="text-danger fw-bold m-0">
+                      <i class="bi bi-people me-2"></i>Dependentes
+                    </h5>
+                    <small class="text-muted">
+                      {{ dependentes.length }} de {{ maxDependentes }} dependentes
+                    </small>
+                  </div>
+
+                  @if (dependentes.length === 0) {
+                    <div class="alert alert-info" role="alert">
+                      <i class="bi bi-info-circle me-2"></i>
+                      Nenhum dependente adicionado ainda. Clique em "Adicionar Dependente" para começar.
+                    </div>
+                  }
+
+                  <!-- Lista de Dependentes -->
+                  @for (dependente of dependentes.controls; let i = $index; track i) {
+                    <div class="card mb-3 border-start border-danger border-5" [formGroup]="$any(dependente)">
+                      <div class="card-header bg-light d-flex justify-content-between align-items-center">
+                        <span class="fw-semibold">Dependente {{ i + 1 }}</span>
+                        <button
+                          type="button"
+                          class="btn btn-sm btn-outline-danger"
+                          (click)="removerDependente(i)"
+                        >
+                          <i class="bi bi-trash me-1"></i>Remover
+                        </button>
+                      </div>
+                      <div class="card-body">
+                        <div class="row g-3">
+                          <!-- Nome do Dependente -->
+                          <div class="col-md-6">
+                            <label class="form-label fw-semibold">
+                              Nome <span class="text-danger">*</span>
+                            </label>
+                            <input
+                              type="text"
+                              class="form-control"
+                              formControlName="nomeDependente"
+                              placeholder="Digite o nome do dependente"
+                              [class.is-invalid]="$any(dependente).get('nomeDependente')?.invalid && $any(dependente).get('nomeDependente')?.touched"
+                            />
+                            @if ($any(dependente).get('nomeDependente')?.invalid && $any(dependente).get('nomeDependente')?.touched) {
+                              <div class="invalid-feedback d-block">
+                                O nome deve ter pelo menos 3 caracteres
+                              </div>
+                            }
+                          </div>
+
+                          <!-- Parentesco -->
+                          <div class="col-md-6">
+                            <label class="form-label fw-semibold">
+                              Parentesco <span class="text-danger">*</span>
+                            </label>
+                            <select
+                              class="form-select"
+                              formControlName="parentesco"
+                              [class.is-invalid]="$any(dependente).get('parentesco')?.invalid && $any(dependente).get('parentesco')?.touched"
+                            >
+                              <option value="">Selecione o parentesco</option>
+                              @for (rel of relationships; track rel) {
+                                <option [value]="rel">{{ rel }}</option>
+                              }
+                            </select>
+                            @if ($any(dependente).get('parentesco')?.invalid && $any(dependente).get('parentesco')?.touched) {
+                              <div class="invalid-feedback d-block">
+                                Campo obrigatório
+                              </div>
+                            }
+                          </div>
+
+                          <!-- Tipo de Documento -->
+                          <div class="col-md-4">
+                            <label class="form-label fw-semibold">
+                              Tipo de Documento <span class="text-danger">*</span>
+                            </label>
+                            <select
+                              class="form-select"
+                              formControlName="tipoDocumento"
+                            >
+                              @for (type of documentTypes; track type) {
+                                <option [value]="type">{{ type }}</option>
+                              }
+                            </select>
+                          </div>
+
+                          <!-- Número do Documento -->
+                          <div class="col-md-8">
+                            <label class="form-label fw-semibold">
+                              Número do {{ dependente.get('tipoDocumento')?.value }} <span class="text-danger">*</span>
+                            </label>
+                            <input
+                              type="text"
+                              class="form-control"
+                              formControlName="numeroDocumento"
+                              placeholder="Digite o número do documento"
+                              [class.is-invalid]="dependente.get('numeroDocumento')?.invalid && dependente.get('numeroDocumento')?.touched"
+                            />
+                            @if (dependente.get('numeroDocumento')?.invalid && dependente.get('numeroDocumento')?.touched) {
+                              <div class="invalid-feedback d-block">
+                                O documento deve ter pelo menos 8 caracteres
+                              </div>
+                            }
+                          </div>
+                        </div>
+                      </div>
+                    </div>
+                  }
+
+                  <!-- Botão Adicionar Dependente -->
+                  @if (podeAdicionarDependente()) {
+                    <button
+                      type="button"
+                      class="btn btn-outline-danger me-2"
+                      (click)="adicionarDependente()"
+                    >
+                      <i class="bi bi-plus-circle me-2"></i>Adicionar Dependente
+                    </button>
+                  } @else {
+                    <div class="alert alert-warning" role="alert">
+                      <i class="bi bi-exclamation-triangle me-2"></i>
+                      Limite de {{ maxDependentes }} dependentes atingido.
+                    </div>
+                  }
+                </div>
+
+                <!-- SEÇÃO 4: INFORMAÇÕES COMPLEMENTARES -->
+                <hr class="my-5">
+                <div class="mb-5">
+                  <h5 class="text-danger fw-bold mb-4">
+                    <i class="bi bi-file-earmark-text me-2"></i>Informações Complementares
+                  </h5>
+
+                  <div class="row g-3">
+                    <!-- Pets -->
+                    <div class="col-md-6">
+                      <label for="pets" class="form-label fw-semibold">
+                        Possui Pets? <span class="text-danger">*</span>
+                      </label>
+                      <select class="form-select" id="pets" formControlName="pets">
+                        @for (pet of petOptions; track pet) {
+                          <option [value]="pet">{{ pet }}</option>
+                        }
+                      </select>
+                    </div>
+
+                    <!-- Bolsa Família -->
+                    <div class="col-md-6">
+                      <label for="bolsaFamilia" class="form-label fw-semibold">
+                        Recebe Bolsa Família?
+                      </label>
+                      <select class="form-select" id="bolsaFamilia" formControlName="bolsaFamilia">
+                        <option value="Sim">Sim</option>
+                        <option value="Não">Não</option>
+                      </select>
+                    </div>
+
+                    @if (beneficiaryForm.get('bolsaFamilia')?.value === 'Sim') {
+                      <div class="col-md-6">
+                        <label for="bolsaFamiliaValor" class="form-label fw-semibold">
+                          Valor Bolsa Família <span class="text-danger">*</span>
+                        </label>
+                        <input
+                          type="number"
+                          class="form-control"
+                          id="bolsaFamiliaValor"
+                          formControlName="bolsaFamiliaValor"
+                          placeholder="0,00"
+                          step="0.01"
+                        />
+                      </div>
+                      <div class="col-md-6">
+                        <label for="bolsaFamiliaAnotacoes" class="form-label fw-semibold">
+                          Anotações
+                        </label>
+                        <input
+                          type="text"
+                          class="form-control"
+                          id="bolsaFamiliaAnotacoes"
+                          formControlName="bolsaFamiliaAnotacoes"
+                          placeholder="Anotações adicionais"
+                        />
+                      </div>
+                    }
+
+                    <!-- LOAS -->
+                    <div class="col-md-6">
+                      <label for="loas" class="form-label fw-semibold">
+                        Recebe LOAS?
+                      </label>
+                      <select class="form-select" id="loas" formControlName="loas">
+                        <option value="Sim">Sim</option>
+                        <option value="Não">Não</option>
+                      </select>
+                    </div>
+
+                    @if (beneficiaryForm.get('loas')?.value === 'Sim') {
+                      <div class="col-md-6">
+                        <label for="loasValor" class="form-label fw-semibold">
+                          Valor LOAS <span class="text-danger">*</span>
+                        </label>
+                        <input
+                          type="number"
+                          class="form-control"
+                          id="loasValor"
+                          formControlName="loasValor"
+                          placeholder="0,00"
+                          step="0.01"
+                        />
+                      </div>
+                    }
+
+                    <!-- Aposentadoria -->
+                    <div class="col-md-6">
+                      <label for="aposentadoria" class="form-label fw-semibold">
+                        Recebe Aposentadoria?
+                      </label>
+                      <select class="form-select" id="aposentadoria" formControlName="aposentadoria">
+                        <option value="Sim">Sim</option>
+                        <option value="Não">Não</option>
+                      </select>
+                    </div>
+
+                    @if (beneficiaryForm.get('aposentadoria')?.value === 'Sim') {
+                      <div class="col-md-6">
+                        <label for="aposentadoriaValor" class="form-label fw-semibold">
+                          Valor Bruto Aposentadoria <span class="text-danger">*</span>
+                        </label>
+                        <input
+                          type="number"
+                          class="form-control"
+                          id="aposentadoriaValor"
+                          formControlName="aposentadoriaValor"
+                          placeholder="0,00"
+                          step="0.01"
+                        />
+                      </div>
+                      <div class="col-md-12">
+                        <label for="aposentadoriaAnotacoes" class="form-label fw-semibold">
+                          Anotações Aposentadoria
+                        </label>
+                        <input
+                          type="text"
+                          class="form-control"
+                          id="aposentadoriaAnotacoes"
+                          formControlName="aposentadoriaAnotacoes"
+                          placeholder="Anotações adicionais"
+                        />
+                      </div>
+                    }
+
+                    <!-- Bico/Renda Informal -->
+                    <div class="col-md-6">
+                      <label for="bico" class="form-label fw-semibold">
+                        Faz Bico/Renda Informal?
+                      </label>
+                      <select class="form-select" id="bico" formControlName="bico">
+                        <option value="Sim">Sim</option>
+                        <option value="Não">Não</option>
+                      </select>
+                    </div>
+
+                    @if (beneficiaryForm.get('bico')?.value === 'Sim') {
+                      <div class="col-md-6">
+                        <label for="bicoValor" class="form-label fw-semibold">
+                          Valor Bico Mês <span class="text-danger">*</span>
+                        </label>
+                        <input
+                          type="number"
+                          class="form-control"
+                          id="bicoValor"
+                          formControlName="bicoValor"
+                          placeholder="0,00"
+                          step="0.01"
+                        />
+                      </div>
+                      <div class="col-md-12">
+                        <label for="bicoAnotacoes" class="form-label fw-semibold">
+                          Anotações Bico
+                        </label>
+                        <input
+                          type="text"
+                          class="form-control"
+                          id="bicoAnotacoes"
+                          formControlName="bicoAnotacoes"
+                          placeholder="Anotações adicionais"
+                        />
+                      </div>
+                    }
+
+                    <!-- Ajuda -->
+                    <div class="col-md-6">
+                      <label for="ajuda" class="form-label fw-semibold">
+                        Recebe Ajuda?
+                      </label>
+                      <select class="form-select" id="ajuda" formControlName="ajuda">
+                        <option value="Sim">Sim</option>
+                        <option value="Não">Não</option>
+                      </select>
+                    </div>
+
+                    @if (beneficiaryForm.get('ajuda')?.value === 'Sim') {
+                      <div class="col-md-6">
+                        <label for="ajudaValor" class="form-label fw-semibold">
+                          Valor Ajuda Mensal <span class="text-danger">*</span>
+                        </label>
+                        <input
+                          type="number"
+                          class="form-control"
+                          id="ajudaValor"
+                          formControlName="ajudaValor"
+                          placeholder="0,00"
+                          step="0.01"
+                        />
+                      </div>
+                      <div class="col-md-12">
+                        <label for="ajudaAnotacoes" class="form-label fw-semibold">
+                          Anotações Ajuda
+                        </label>
+                        <input
+                          type="text"
+                          class="form-control"
+                          id="ajudaAnotacoes"
+                          formControlName="ajudaAnotacoes"
+                          placeholder="Anotações adicionais"
+                        />
+                      </div>
+                    }
+
+                    <!-- Primeira e/ou Segunda Parada -->
+                    <div class="col-md-6">
+                      <label for="parada" class="form-label fw-semibold">
+                        Primeira e/ou Segunda Parada?
+                      </label>
+                      <select class="form-select" id="parada" formControlName="parada">
+                        <option value="Sim">Sim</option>
+                        <option value="Não">Não</option>
+                      </select>
+                    </div>
+
+                    <!-- Casa Própria -->
+                    <div class="col-md-6">
+                      <label for="casaPropria" class="form-label fw-semibold">
+                        Tem Casa Própria?
+                      </label>
+                      <select class="form-select" id="casaPropria" formControlName="casaPropria">
+                        <option value="Sim">Sim</option>
+                        <option value="Não">Não</option>
+                      </select>
+                    </div>
+
+                    <!-- Mora em Casa Própria -->
+                    <div class="col-md-6">
+                      <label for="moraEmCasaPropria" class="form-label fw-semibold">
+                        Mora em Casa Própria?
+                      </label>
+                      <select class="form-select" id="moraEmCasaPropria" formControlName="moraEmCasaPropria">
+                        <option value="Sim">Sim</option>
+                        <option value="Não">Não</option>
+                      </select>
+                    </div>
+
+                    @if (beneficiaryForm.get('moraEmCasaPropria')?.value === 'Não') {
+                      <div class="col-md-12">
+                        <label for="aluguelObservacoes" class="form-label fw-semibold">
+                          Aluguel Observações <span class="text-danger">*</span>
+                        </label>
+                        <input
+                          type="text"
+                          class="form-control"
+                          id="aluguelObservacoes"
+                          formControlName="aluguelObservacoes"
+                          placeholder="Observações sobre o aluguel"
+                        />
+                      </div>
+                    }
+
+                    <!-- Tipo de Casa -->
+                    <div class="col-md-6">
+                      <label for="tipoCasa" class="form-label fw-semibold">
+                        Qual Tipo de Casa?
+                      </label>
+                      <input
+                        type="text"
+                        class="form-control"
+                        id="tipoCasa"
+                        formControlName="tipoCasa"
+                        placeholder="Ex: Sobrado, Apartamento, etc"
+                      />
+                    </div>
+
+                    <!-- Material Casa -->
+                    <div class="col-md-6">
+                      <label for="materialCasa" class="form-label fw-semibold">
+                        Material da Casa
+                      </label>
+                      <select class="form-select" id="materialCasa" formControlName="materialCasa">
+                        @for (material of materialCasaOptions; track material) {
+                          <option [value]="material">{{ material }}</option>
+                        }
+                      </select>
+                    </div>
+
+                    <!-- Cômodos -->
+                    <div class="col-md-6">
+                      <label for="casaComodos" class="form-label fw-semibold">
+                        Quantidade de Cômodos
+                      </label>
+                      <input
+                        type="number"
+                        class="form-control"
+                        id="casaComodos"
+                        formControlName="casaComodos"
+                        placeholder="0"
+                        min="0"
+                      />
+                    </div>
+
+                    <!-- Terreno -->
+                    <div class="col-md-6">
+                      <label for="terreno" class="form-label fw-semibold">
+                        Terreno
+                      </label>
+                      <select class="form-select" id="terreno" formControlName="terreno">
+                        @for (t of terrenoOptions; track t) {
+                          <option [value]="t">{{ t }}</option>
+                        }
+                      </select>
+                    </div>
+
+                    <!-- Financiamento -->
+                    <div class="col-md-6">
+                      <label for="financiamento" class="form-label fw-semibold">
+                        Tem Financiamento da Casa?
+                      </label>
+                      <select class="form-select" id="financiamento" formControlName="financiamento">
+                        <option value="Sim">Sim</option>
+                        <option value="Não">Não</option>
+                      </select>
+                    </div>
+
+                    <!-- Moto -->
+                    <div class="col-md-12">
+                      <label for="moto" class="form-label fw-semibold">
+                        Tem Moto?
+                      </label>
+                      <select class="form-select" id="moto" formControlName="moto" (change)="atualizarQuantidadeMotos(+beneficiaryForm.get('motoQuantidade')?.value!)">
+                        <option value="Sim">Sim</option>
+                        <option value="Não">Não</option>
+                      </select>
+                    </div>
+
+                    @if (beneficiaryForm.get('moto')?.value === 'Sim') {
+                      <div class="col-md-6">
+                        <label for="motoQuantidade" class="form-label fw-semibold">
+                          Quantidade de Motos <span class="text-danger">*</span>
+                        </label>
+                        <input
+                          type="number"
+                          class="form-control"
+                          id="motoQuantidade"
+                          formControlName="motoQuantidade"
+                          placeholder="0"
+                          min="1"
+                          (change)="atualizarQuantidadeMotos(+$event.target.value)"
+                        />
+                      </div>
+
+                      @for (moto of motos.controls; let i = $index; track i) {
+                        <div class="col-md-6">
+                          <label class="form-label fw-semibold">
+                            Ano da Moto {{ i + 1 }} <span class="text-danger">*</span>
+                          </label>
+                          <input
+                            type="text"
+                            class="form-control"
+                            formControlName="anoMoto"
+                            [formGroup]="$any(moto)"
+                            placeholder="XXXX"
+                          />
+                        </div>
+                      }
+                    }
+
+                    <!-- Carro -->
+                    <div class="col-md-12">
+                      <label for="carro" class="form-label fw-semibold">
+                        Tem Carro?
+                      </label>
+                      <select class="form-select" id="carro" formControlName="carro" (change)="atualizarQuantidadeCarros(+beneficiaryForm.get('carroQuantidade')?.value!)">
+                        <option value="Sim">Sim</option>
+                        <option value="Não">Não</option>
+                      </select>
+                    </div>
+
+                    @if (beneficiaryForm.get('carro')?.value === 'Sim') {
+                      <div class="col-md-6">
+                        <label for="carroQuantidade" class="form-label fw-semibold">
+                          Quantidade de Carros <span class="text-danger">*</span>
+                        </label>
+                        <input
+                          type="number"
+                          class="form-control"
+                          id="carroQuantidade"
+                          formControlName="carroQuantidade"
+                          placeholder="0"
+                          min="1"
+                          (change)="atualizarQuantidadeCarros(+$event.target.value)"
+                        />
+                      </div>
+
+                      @for (carro of carros.controls; let i = $index; track i) {
+                        <div class="col-md-6">
+                          <label class="form-label fw-semibold">
+                            Ano do Carro {{ i + 1 }} <span class="text-danger">*</span>
+                          </label>
+                          <input
+                            type="text"
+                            class="form-control"
+                            formControlName="anoCarro"
+                            [formGroup]="$any(carro)"
+                            placeholder="XXXX"
+                          />
+                        </div>
+                      }
+                    }
+
+                    <!-- Valor do Bem + Carro -->
+                    <div class="col-md-6">
+                      <label for="valorBem" class="form-label fw-semibold">
+                        Valor do Bem + Carro
+                      </label>
+                      <input
+                        type="number"
+                        class="form-control"
+                        id="valorBem"
+                        formControlName="valorBem"
+                        placeholder="0,00"
+                        step="0.01"
+                      />
+                    </div>
+
+                    <!-- Convênio Médico -->
+                    <div class="col-md-6">
+                      <label for="convenioMedico" class="form-label fw-semibold">
+                        Convênio Médico
+                      </label>
+                      <select class="form-select" id="convenioMedico" formControlName="convenioMedico">
+                        @for (convem of convenioOptions; track convem) {
+                          <option [value]="convem">{{ convem }}</option>
+                        }
+                      </select>
+                    </div>
+
+                    @if (beneficiaryForm.get('convenioMedico')?.value !== 'Não') {
+                      <div class="col-md-12">
+                        <label for="convenioMedicoAnotacoes" class="form-label fw-semibold">
+                          Convênio Médico Anotações
+                        </label>
+                        <input
+                          type="text"
+                          class="form-control"
+                          id="convenioMedicoAnotacoes"
+                          formControlName="convenioMedicoAnotacoes"
+                          placeholder="Anotações sobre convênio"
+                        />
+                      </div>
+                    }
+
+                    <!-- Remédios Controlados -->
+                    <div class="col-md-6">
+                      <label for="remediosControlados" class="form-label fw-semibold">
+                        Remédios Controlados
+                      </label>
+                      <select class="form-select" id="remediosControlados" formControlName="remediosControlados">
+                        <option value="Sim">Sim</option>
+                        <option value="Não">Não</option>
+                      </select>
+                    </div>
+
+                    @if (beneficiaryForm.get('remediosControlados')?.value === 'Sim') {
+                      <div class="col-md-6">
+                        <label for="remediosControlladosValor" class="form-label fw-semibold">
+                          Valor Remédios Mês <span class="text-danger">*</span>
+                        </label>
+                        <input
+                          type="number"
+                          class="form-control"
+                          id="remediosControlladosValor"
+                          formControlName="remediosControlladosValor"
+                          placeholder="0,00"
+                          step="0.01"
+                        />
+                      </div>
+                      <div class="col-md-12">
+                        <label for="remediosControlladosAnotacoes" class="form-label fw-semibold">
+                          Anotações Remédios Controlados
+                        </label>
+                        <input
+                          type="text"
+                          class="form-control"
+                          id="remediosControlladosAnotacoes"
+                          formControlName="remediosControlladosAnotacoes"
+                          placeholder="Anotações adicionais"
+                        />
+                      </div>
+                    }
+
+                    <!-- Recebe SUS -->
+                    <div class="col-md-6">
+                      <label for="recebeSUS" class="form-label fw-semibold">
+                        Recebe SUS
+                      </label>
+                      <select class="form-select" id="recebeSUS" formControlName="recebeSUS">
+                        <option value="Sim">Sim</option>
+                        <option value="Não">Não</option>
+                      </select>
+                    </div>
+                  </div>
+                </div>
+
+                <!-- SEÇÃO 5: GASTOS MENSAIS -->
+                <hr class="my-5">
+                <div class="mb-5" [formGroup]="$any(beneficiaryForm.get('gastos'))">
+                  <h5 class="text-danger fw-bold mb-4">
+                    <i class="bi bi-wallet2 me-2"></i>Gastos Mensais (R$)
+                  </h5>
+
+                  <div class="row g-3">
+                    <!-- Energia -->
+                    <div class="col-md-6">
+                      <label for="energia" class="form-label fw-semibold">
+                        Energia
+                      </label>
+                      <input
+                        type="number"
+                        class="form-control"
+                        id="energia"
+                        formControlName="energia"
+                        placeholder="0,00"
+                        step="0.01"
+                      />
+                    </div>
+
+                    <!-- Água -->
+                    <div class="col-md-6">
+                      <label for="agua" class="form-label fw-semibold">
+                        Água
+                      </label>
+                      <input
+                        type="number"
+                        class="form-control"
+                        id="agua"
+                        formControlName="agua"
+                        placeholder="0,00"
+                        step="0.01"
+                      />
+                    </div>
+
+                    <!-- Internet e Celular -->
+                    <div class="col-md-6">
+                      <label for="internet" class="form-label fw-semibold">
+                        Conta Internet e Celular
+                      </label>
+                      <input
+                        type="number"
+                        class="form-control"
+                        id="internet"
+                        formControlName="internet"
+                        placeholder="0,00"
+                        step="0.01"
+                      />
+                    </div>
+
+                    <!-- Aluguel (condicional) -->
+                    @if (beneficiaryForm.get('moraEmCasaPropria')?.value === 'Não') {
+                      <div class="col-md-6">
+                        <label for="aluguel" class="form-label fw-semibold">
+                          Valor Aluguel Casa <span class="text-danger">*</span>
+                        </label>
+                        <input
+                          type="number"
+                          class="form-control"
+                          id="aluguel"
+                          formControlName="aluguel"
+                          placeholder="0,00"
+                          step="0.01"
+                        />
+                      </div>
+                    }
+
+                    <!-- Prestação da Casa (condicional) -->
+                    @if (beneficiaryForm.get('financiamento')?.value === 'Sim') {
+                      <div class="col-md-6">
+                        <label for="prestacaoCasa" class="form-label fw-semibold">
+                          Valor Prestação da Casa
+                        </label>
+                        <input
+                          type="number"
+                          class="form-control"
+                          id="prestacaoCasa"
+                          formControlName="prestacaoCasa"
+                          placeholder="0,00"
+                          step="0.01"
+                        />
+                      </div>
+                    }
+
+                    <!-- Condomínio -->
+                    <div class="col-md-6">
+                      <label for="condominio" class="form-label fw-semibold">
+                        Valor Condomínio
+                      </label>
+                      <input
+                        type="number"
+                        class="form-control"
+                        id="condominio"
+                        formControlName="condominio"
+                        placeholder="0,00"
+                        step="0.01"
+                      />
+                    </div>
+
+                    <!-- Empréstimo Consignado -->
+                    <div class="col-md-6">
+                      <label for="emprestimoConsignado" class="form-label fw-semibold">
+                        Tem Empréstimo Consignado?
+                      </label>
+                      <select class="form-select" id="emprestimoConsignado" formControlName="emprestimoConsignado">
+                        <option value="Sim">Sim</option>
+                        <option value="Não">Não</option>
+                      </select>
+                    </div>
+
+                    @if (beneficiaryForm.get('gastos')?.get('emprestimoConsignado')?.value === 'Sim') {
+                      <div class="col-md-6">
+                        <label for="emprestimoConsignadoValor" class="form-label fw-semibold">
+                          Valor Empréstimo Consignado <span class="text-danger">*</span>
+                        </label>
+                        <input
+                          type="number"
+                          class="form-control"
+                          id="emprestimoConsignadoValor"
+                          formControlName="emprestimoConsignadoValor"
+                          placeholder="0,00"
+                          step="0.01"
+                        />
+                      </div>
+                    }
+
+                    <!-- Gás -->
+                    <div class="col-md-6">
+                      <label for="gas" class="form-label fw-semibold">
+                        Valor Gás
+                      </label>
+                      <input
+                        type="number"
+                        class="form-control"
+                        id="gas"
+                        formControlName="gas"
+                        placeholder="0,00"
+                        step="0.01"
+                      />
+                    </div>
+
+                    <!-- Outros -->
+                    <div class="col-md-6">
+                      <label for="outros" class="form-label fw-semibold">
+                        Valor Outros
+                      </label>
+                      <input
+                        type="number"
+                        class="form-control"
+                        id="outros"
+                        formControlName="outros"
+                        placeholder="0,00"
+                        step="0.01"
+                      />
+                    </div>
+
+                    @if ((beneficiaryForm.get('gastos')?.get('outros')?.value || 0) > 0) {
+                      <div class="col-md-12">
+                        <label for="outrosAnotacoes" class="form-label fw-semibold">
+                          Valor Outros Anotações
+                        </label>
+                        <input
+                          type="text"
+                          class="form-control"
+                          id="outrosAnotacoes"
+                          formControlName="outrosAnotacoes"
+                          placeholder="Descreva os outros gastos"
+                        />
+                      </div>
+                    }
+                  </div>
+                </div>
+
+                <!-- BOTÕES DE AÇÃO -->
+                <hr class="my-5">
+                <div class="d-flex gap-2 justify-content-end">
+                  <button
+                    type="button"
+                    class="btn btn-outline-secondary"
+                    (click)="limparFormulario()"
+                  >
+                    <i class="bi bi-arrow-counterclockwise me-2"></i>Limpar
+                  </button>
+                  <button
+                    type="button"
+                    class="btn btn-danger"
+                    (click)="enviarFormulario()"
+                    [disabled]="!beneficiaryForm.valid"
+                  >
+                    <i class="bi bi-check-circle me-2"></i>Salvar Beneficiário
+                  </button>
+                </div>
+              </form>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </main>
+</div>
